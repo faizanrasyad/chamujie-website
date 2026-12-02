@@ -26,7 +26,7 @@ return [
          'desc' => 'Thai tea khas dengan rasa rempah hangat dan susu segar yang creamy.'],
     ],
     'stores' => [
-        ['area' => 'South Jakarta • Kemang', 'name' => 'Kopi Serambi & Bakehouse', 'address' => 'Jl. Kemang Timur No. 24, Jakarta Selatan', 'hours' => 'Daily, 08:00–21:00 WIB', 'stock' => '14 bottles in chiller', 'map' => 'https://maps.google.com/?q=Kemang+Timur+24+Jakarta'],
+        ['area' => 'East Java • Malang', 'name' => 'YES MART (belakang ITN)', 'address' => 'Jl. Bendungan Kedung Ombo No.7, Sumbersari, Lowokwaru, Malang City, East Java', 'hours' => 'Daily, 07:00–22:00 WIB', 'stock' => '14 bottles in chiller', 'map' => 'https://maps.app.goo.gl/eascAcxXaQZfM4vQA'],
     ],
     'bazaars' => [],
 ];
