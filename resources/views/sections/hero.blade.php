@@ -17,7 +17,7 @@
         <div>
             <span class="inline-block rounded-full border border-brand/15 bg-white px-3 py-1 text-[11px]">🍃 Signature Roasted Milk Tea</span>
             <h1 class="mt-5 font-serif text-4xl font-bold leading-tight md:text-5xl">Authentic Bold Aroma of Signature <em class="text-brand">Roasted Milk Tea</em></h1>
-            <p class="mt-4 max-w-sm text-sm text-brand-dark/80">Seduhan teh panggang autentik—pesan mudah, diproses maksimal 2 hari.</p>
+            <p class="mt-4 max-w-sm text-sm text-brand-dark/80">Seduhan teh panggang autentik. Pesan mudah, diproses maksimal 2 hari.</p>
 
             <div class="mt-6 flex flex-wrap gap-3">
                 <a href="#menu" class="btn btn-primary">Pesan Sekarang →</a>
@@ -25,20 +25,16 @@
             </div>
             <p class="mt-4 flex gap-3 text-[11px] underline"><a href="#how">How to Order</a><span>•</span><a href="#locations">Stores &amp; Bazaar</a></p>
 
-            {{-- Indikator slot Pre-Order --}}
-            <div id="po" class="card mt-6 scroll-mt-20 max-w-sm p-4">
-                <div class="flex items-center justify-between gap-3">
-                    <p class="eyebrow">Pre-Order Status</p>
-                    <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold {{ $poStyle[1] }}">
-                        <i class="size-1.5 rounded-full {{ $poStyle[2] }}"></i>{{ $poStyle[0] }}
-                    </span>
+            @if (!empty($cfg['usp']))
+                <div class="mt-8 grid grid-cols-1 gap-5 border-t border-brand/15 pt-5 sm:grid-cols-3">
+                    @foreach ($cfg['usp'] as $usp)
+                        <div>
+                            <h2 class="font-semibold text-brand-dark md:text-sm">{{ $usp['title'] }}</h2>
+                            <p class="mt-1 text-xs leading-relaxed text-brand-dark/70">{{ $usp['description'] }}</p>
+                        </div>
+                    @endforeach
                 </div>
-                <b class="mt-2 block font-serif text-sm">{{ $po['title'] }}</b>
-                <p class="mt-1 text-[11px] text-brand-dark/70">{{ $po['note'] }}</p>
-                @if ($po['status'] === 'full')
-                    <p class="mt-2 text-[11px] font-semibold text-red-700">Slot penuh. Cek <a href="#locations" class="underline">toko mitra</a> untuk stok langsung.</p>
-                @endif
-            </div>
+            @endif
         </div>
 
         <div class="relative mx-auto w-full max-w-xl">

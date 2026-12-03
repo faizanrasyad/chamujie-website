@@ -7,10 +7,10 @@ return [
         'instagram' => 'https://instagram.com/chamujie',
         'threads'   => 'https://www.threads.net/@chamujie',
 ],
-    'po' => [
-        'status' => 'available', // available | limited | full
-        'title'  => 'Open PO — Sabtu, 29 Nov',
-        'note'   => 'Pesanan diproses maksimal 2 hari setelah konfirmasi.',
+    'usp' => [
+        ['title' => '🔥 Slow-Roasted', 'description' => 'Aroma karamel panggang yang khas'],
+        ['title' => '🕑 Made-to-Order', 'description' => 'Selalu diseduh segar, diproses maksimal 2 hari'],
+        ['title' => '🏅 Zero Essence', 'description' => '100% daun teh asli & susu segar'],
     ],
     'sizes' => [
         ['id' => '250ml', 'label' => '250ml', 'note' => '1 Personal Serving', 'price' => 18000],
