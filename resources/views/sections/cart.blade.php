@@ -7,7 +7,7 @@
 {{-- Product modal --}}
 <div id="product-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/50 p-4" data-close-modal>
     <div class="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-3xl bg-cream shadow-2xl" onclick="event.stopPropagation()">
-        <div class="relative"><img id="pm-img" class="h-36 w-full object-cover" alt=""><button data-close-modal class="absolute right-3 top-3 grid size-7 place-items-center rounded-full bg-white">✕</button>
+        <div class="relative"><img id="pm-img" class="h-36 w-full object-cover" alt=""><button data-close-modal aria-label="Close product details" class="absolute right-3 top-3 grid size-7 place-items-center rounded-full bg-white"><svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
             <h3 id="pm-name" class="absolute bottom-2 left-4 font-serif text-lg font-bold text-white drop-shadow"></h3></div>
         <div class="space-y-4 p-4">
             <p id="pm-desc" class="rounded-xl bg-sand p-3 text-xs"></p>
