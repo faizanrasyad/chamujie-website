@@ -122,11 +122,28 @@ $$('#mobile-menu a').forEach((a) => a.addEventListener('click', () => setMenu(fa
 window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => e.matches && setMenu(false));
 
 const navLinks = $$('[data-nav]');
-const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (!en.isIntersecting) return;
+const navSections = navLinks
+    .map((link) => document.getElementById(link.hash.slice(1)))
+    .filter(Boolean)
+    .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+const updateActiveNav = () => {
+    const header = $('header');
+    const activeLine = window.scrollY + (header?.offsetHeight ?? 0) + 1;
+    let activeId = null;
+
+    navSections.forEach((section) => {
+        if (section.getBoundingClientRect().top + window.scrollY <= activeLine) activeId = section.id;
+    });
+    if (document.documentElement.scrollHeight > window.innerHeight
+        && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+        activeId = navSections[navSections.length - 1]?.id ?? activeId;
+    }
+
     navLinks.forEach((l) => {
-        const on = l.getAttribute('href') === '#' + en.target.id;
+        const on = l.hash === `#${activeId}`;
         ['font-bold', 'underline', 'underline-offset-4'].forEach((c) => l.classList.toggle(c, on));
     });
-}), { rootMargin: '-45% 0px -50% 0px' });
-['menu', 'about', 'how', 'locations'].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+};
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+window.addEventListener('resize', updateActiveNav);
+updateActiveNav();

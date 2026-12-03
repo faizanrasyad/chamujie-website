@@ -19,7 +19,7 @@
         'instagram' => $cfg['instagram'] ?? 'https://instagram.com/chamujie',
         'threads'   => 'https://www.threads.com/@chamujie',
     ], $cfg['socials'] ?? []);
-    $ico  = ['instagram' => ['Instagram', 'IG'], 'threads' => ['Threads', '@']];
+    $ico  = ['instagram' => ['Instagram', 'images/instagram.png'], 'threads' => ['Threads', 'images/threads.webp']];
     $wa   = 'https://wa.me/' . ($cfg['wa_number'] ?? '');
 @endphp
 <body>
@@ -32,13 +32,13 @@
 
             {{-- Menu desktop --}}
             <nav class="hidden gap-6 text-xs font-medium md:flex" aria-label="Navigasi utama">
-                <a data-nav href="#menu">Menu</a><a data-nav href="#how">How to Order</a><a data-nav href="#locations">Locations</a>
+                <a data-nav href="#how">How to Order</a><a data-nav href="#menu">Menu</a><a data-nav href="#locations">Locations</a>
             </nav>
 
             <div class="flex items-center gap-2">
                 <div class="hidden items-center gap-1.5 lg:flex">
-                    @foreach ($ico as $k => [$label, $short])
-                        @if (! empty($soc[$k]))<a href="{{ $soc[$k] }}" target="_blank" rel="noopener" title="{{ $label }}" aria-label="{{ $label }} Chamujie" class="grid size-7 place-items-center rounded-full border border-brand/15 text-[10px] font-bold hover:bg-sand">{{ $short }}</a>@endif
+                    @foreach ($ico as $k => [$label, $icon])
+                        @if (! empty($soc[$k]))<a href="{{ $soc[$k] }}" target="_blank" rel="noopener" title="{{ $label }}" aria-label="{{ $label }} Chamujie" class="grid size-7 place-items-center rounded-full border border-brand/15 hover:bg-sand"><img src="{{ asset($icon) }}" alt="" class="size-3.5 object-contain"></a>@endif
                     @endforeach
                 </div>
                 <button data-open-cart class="btn bg-sand !px-3 !py-1.5 text-xs" aria-label="Buka keranjang">🛒 Cart <span data-cart-count class="grid size-4 place-items-center rounded-full bg-brand text-[10px] text-white">0</span></button>
@@ -89,11 +89,11 @@
                 </div>
             </a>
             <div class="cmf-links">
-                @foreach ($ico as $k => [$label, $short])
+                @foreach ($ico as $k => [$label, $icon])
                     @if (! empty($soc[$k]))
                         @php($handle = '@' . ltrim(basename(parse_url($soc[$k], PHP_URL_PATH) ?? ''), '@'))
                         <a class="cmf-pill" href="{{ $soc[$k] }}" target="_blank" rel="noopener noreferrer" title="{{ $label }} {{ $handle }}" aria-label="{{ $label }} Chamujie, buka di tab baru">
-                            {{ $label }} <span>{{ $handle }}</span>
+                            <img src="{{ asset($icon) }}" alt="" class="size-3.5 object-contain"> {{ $label }} <span>{{ $handle }}</span>
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>
                         </a>
                     @endif
