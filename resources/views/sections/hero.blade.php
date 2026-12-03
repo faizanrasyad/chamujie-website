@@ -15,8 +15,8 @@
 <section class="bg-gradient-to-b from-sand/70 to-white">
     <div class="mx-auto grid max-w-5xl items-center gap-10 px-5 py-10 md:grid-cols-2 md:py-14">
         <div>
-            <span class="inline-block rounded-full border border-brand/15 bg-white px-3 py-1 text-[11px]">🍃 Artisanal Roasted Milk Tea</span>
-            <h1 class="mt-5 font-serif text-4xl font-bold leading-tight md:text-5xl">Authentic Bold Aroma of Artisanal <em class="text-brand">Roasted Milk Tea</em></h1>
+            <span class="inline-block rounded-full border border-brand/15 bg-white px-3 py-1 text-[11px]">🍃 Signature Roasted Milk Tea</span>
+            <h1 class="mt-5 font-serif text-4xl font-bold leading-tight md:text-5xl">Authentic Bold Aroma of Signature <em class="text-brand">Roasted Milk Tea</em></h1>
             <p class="mt-4 max-w-sm text-sm text-brand-dark/80">Seduhan teh panggang autentik—pesan mudah, diproses maksimal 2 hari.</p>
 
             <div class="mt-6 flex flex-wrap gap-3">
@@ -41,17 +41,35 @@
             </div>
         </div>
 
-        <div>
-            <img src="{{ asset('images/hero.jpg') }}" alt="Botol Chamujie Roasted Milk Tea" width="599" height="900" fetchpriority="high" class="h-64 w-full rounded-3xl object-cover shadow-xl md:h-80">
-            <div class="mt-3 grid grid-cols-3 gap-3">
-                @foreach ($cfg['products'] as $p)
-                    <button data-open-product="{{ $p['id'] }}" @disabled(($p['available'] ?? true) === false) class="card p-1.5 text-left disabled:opacity-50">
-                        <img src="{{ asset($p['image']) }}" alt="{{ $p['name'] }}" loading="lazy" class="h-16 w-full rounded-lg object-cover">
-                        <b class="mt-1 block truncate font-serif text-[10px]">{{ $p['name'] }}</b>
-                        <small class="text-[10px]">Rp {{ number_format($p['price'], 0, ',', '.') }}</small>
-                    </button>
-                @endforeach
+        <div class="relative mx-auto w-full max-w-xl">
+    <img
+        src="{{ asset('images/hero.jpg') }}"
+        alt="Botol Chamujie Roasted Milk Tea"
+        width="599"
+        height="900"
+        fetchpriority="high"
+        class="h-[31rem] w-full rounded-3xl object-cover shadow-xl"
+    >
+
+    @if (!empty($cfg['products'][0]))
+        <div class="absolute -bottom-5 left-5 right-5 max-w-sm rounded-2xl border border-brand/10 bg-white p-4 shadow-xl">
+            <div class="flex items-center justify-between gap-3">
+                <span class="rounded-full bg-leaf/10 px-3 py-1 text-[10px] font-medium text-leaf">
+                    Featured Product
+                </span>
+
+                <span class="text-xs font-semibold text-brand">
+                    From Rp {{ number_format($cfg['products'][0]['price'], 0, ',', '.') }}
+                </span>
             </div>
+
+            <b class="mt-3 block font-serif text-sm">
+                {{ $cfg['products'][0]['name'] }}
+            </b>
         </div>
+    @endif
+</div>
+
     </div>
+
 </section>

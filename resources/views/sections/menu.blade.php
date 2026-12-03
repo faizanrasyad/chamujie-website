@@ -6,7 +6,7 @@
 
 <section id="menu" class="scroll-mt-14 py-16">
     <div class="mx-auto max-w-5xl px-5">
-        <p class="eyebrow">Artisanal Menu</p>
+        <p class="eyebrow">Signature Menu</p>
         <h2 class="mt-1 font-serif text-2xl font-bold">Roasted Milk Tea Catalog</h2>
         <p class="mt-1 max-w-md text-sm text-brand-dark/70">Ketuk varian minuman untuk memilih ukuran botol dan takaran gula sesuai selera.</p>
 

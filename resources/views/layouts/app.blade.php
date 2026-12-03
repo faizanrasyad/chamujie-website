@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Chamujie – Artisan Roasted Milk Tea Malang</title>
+    <title>Chamujie – Signature Roasted Milk Tea Malang</title>
     <meta name="description" content="Roasted milk tea homemade dari Malang. Pesan mudah via WhatsApp, diproses maksimal 2 hari.">
-    <meta property="og:title" content="Chamujie – Artisanal Roasted Milk Tea">
+    <meta property="og:title" content="Chamujie – Signature Roasted Milk Tea">
     <meta property="og:description" content="Seduhan teh panggang autentik — pesan mudah, diproses maksimal 2 hari.">
     <meta property="og:image" content="{{ asset('images/hero.jpg') }}">
     <meta name="theme-color" content="#5a3a1f">
@@ -32,7 +32,7 @@
 
             {{-- Menu desktop --}}
             <nav class="hidden gap-6 text-xs font-medium md:flex" aria-label="Navigasi utama">
-                <a data-nav href="#menu">Menu</a><a data-nav href="#about">About Us</a><a data-nav href="#how">How to Order</a><a data-nav href="#locations">Locations</a>
+                <a data-nav href="#menu">Menu</a><a data-nav href="#how">How to Order</a><a data-nav href="#locations">Locations</a>
             </nav>
 
             <div class="flex items-center gap-2">
@@ -50,7 +50,6 @@
         {{-- Menu mobile --}}
         <nav id="mobile-menu" class="hidden border-t border-brand/10 bg-white px-5 py-2 text-sm font-medium md:hidden" aria-label="Navigasi mobile">
             <a class="block border-b border-brand/5 py-3" href="#menu">Menu</a>
-            <a class="block border-b border-brand/5 py-3" href="#about">About Us</a>
             <a class="block border-b border-brand/5 py-3" href="#how">How to Order</a>
             <a class="block py-3" href="#locations">Locations</a>
             <div class="flex gap-2 border-t border-brand/5 py-3">
@@ -85,7 +84,7 @@
             <a href="#top" class="cmf-brand" aria-label="Chamujie, kembali ke atas">
                 <img class="cmf-logo" src="{{ asset('images/logo.jpg') }}" width="40" height="40" alt="Logo Chamujie" loading="lazy">
                 <div style="text-align:left">
-                    <b class="cmf-title">Chamujie Artisanal Roasted Milk Tea</b>
+                    <b class="cmf-title">Chamujie Signature Roasted Milk Tea</b>
                     <small class="cmf-sub">Small-Batch Pre-Order • Consignment &amp; Pop-Up Booths</small>
                 </div>
             </a>
