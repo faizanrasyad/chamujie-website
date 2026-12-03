@@ -55,7 +55,7 @@
                 </span>
 
                 <span class="text-xs font-semibold text-brand">
-                    From Rp {{ number_format($cfg['products'][0]['price'], 0, ',', '.') }}
+                    From Rp {{ number_format($cfg['products'][0]['prices']['250ml'], 0, ',', '.') }}
                 </span>
             </div>
 

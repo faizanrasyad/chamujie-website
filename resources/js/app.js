@@ -3,6 +3,7 @@ import './bootstrap';
 const { products, sizes, wa } = window.CHAMUJIE;
 const SUGAR = [[0, 'No Sugar'], [25, 'Hint'], [50, 'Half'], [75, 'Less Sweet'], [100, 'Normal']];
 const rp = (n) => 'Rp ' + n.toLocaleString('id-ID');
+const priceFor = (product, size) => product.prices[size.id];
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const show = (el, on, flex = false) => { el.classList.toggle('hidden', !on); el.classList.toggle(flex ? 'flex' : 'block', on && flex); };
@@ -14,10 +15,10 @@ let sel = { product: null, size: sizes[0], sugar: 75, qty: 1 };
 /* ---------- Product modal ---------- */
 const modal = $('#product-modal');
 function renderModal() {
-    $('#pm-sizes').innerHTML = sizes.map((s) => `<button data-size="${s.id}" class="rounded-xl border p-2 text-center text-[11px] ${s.id === sel.size.id ? 'border-brand bg-sand' : 'border-brand/15 bg-white'}"><b class="block text-xs">${s.label}</b>${s.note}<br><b>${rp(s.price)}</b></button>`).join('');
+    $('#pm-sizes').innerHTML = sizes.map((s) => `<button data-size="${s.id}" class="rounded-xl border p-2 text-center text-[11px] ${s.id === sel.size.id ? 'border-brand bg-sand' : 'border-brand/15 bg-white'}"><b class="block text-xs">${s.label}</b>${s.note}<br><b>${rp(priceFor(sel.product, s))}</b></button>`).join('');
     $('#pm-sugar').innerHTML = SUGAR.map(([v, l]) => `<button data-sugar="${v}" class="rounded-xl border py-2 text-center text-[10px] ${v === sel.sugar ? 'border-brand bg-brand text-white' : 'border-brand/15 bg-white'}"><b class="block text-xs">${v}%</b>${l}</button>`).join('');
     $('#pm-qty').textContent = sel.qty;
-    $('#pm-add').textContent = `Add to Cart — ${rp(sel.size.price * sel.qty)}`;
+    $('#pm-add').textContent = `Add to Cart — ${rp(priceFor(sel.product, sel.size) * sel.qty)}`;
 }
 function openProduct(id) {
     sel = { product: products.find((p) => p.id === id), size: sizes[0], sugar: 75, qty: 1 };
@@ -38,19 +39,19 @@ $('#pm-add').addEventListener('click', () => {
     const note = $('#pm-note').value.trim();
     const hit = cart.find((c) => c.pid === sel.product.id && c.size.id === sel.size.id && c.sugar === sel.sugar && c.note === note);
     if (hit) hit.qty += sel.qty;
-    else cart.push({ pid: sel.product.id, name: sel.product.name, image: sel.product.image, size: sel.size, sugar: sel.sugar, note, qty: sel.qty });
+    else cart.push({ pid: sel.product.id, name: sel.product.name, image: sel.product.image, size: sel.size, price: priceFor(sel.product, sel.size), sugar: sel.sugar, note, qty: sel.qty });
     show(modal, false);
     renderCart();
 });
 
 /* ---------- Cart ---------- */
 const drawer = $('#cart-drawer');
-const total = () => cart.reduce((t, c) => t + c.size.price * c.qty, 0);
+const total = () => cart.reduce((t, c) => t + c.price * c.qty, 0);
 const count = () => cart.reduce((t, c) => t + c.qty, 0);
 
 function buildMessage() {
     const name = $('#f-name').value.trim() || '(Your Name)';
-    const lines = cart.map((c, i) => `${i + 1}. *${c.name}* (${c.size.label}) x${c.qty}\n • Sugar: ${c.sugar}%${c.note ? `\n • Note: ${c.note}` : ''}\n • Subtotal: ${rp(c.size.price * c.qty)}`);
+    const lines = cart.map((c, i) => `${i + 1}. *${c.name}* (${c.size.label}) x${c.qty}\n • Sugar: ${c.sugar}%${c.note ? `\n • Note: ${c.note}` : ''}\n • Subtotal: ${rp(c.price * c.qty)}`);
     const addr = $('#f-addr').value.trim();
     return [
         '*CHAMUJIE PRE-ORDER REQUEST*', 'Process Time: Max. 2 Days (Made-to-Order)', '-------------------------------',
@@ -70,7 +71,7 @@ function renderCart() {
     $('#cart-items').innerHTML = cart.length ? cart.map((c, i) => `
         <div class="flex gap-3 rounded-xl border border-brand/10 p-2">
             <img src="/${c.image}" class="size-14 rounded-lg object-cover" alt="">
-            <div class="flex-1 text-xs"><b class="font-serif">${c.name}</b><br><span class="text-brand/60">${c.size.label} • Sugar ${c.sugar}%${c.note ? ' • ' + c.note : ''}</span><br><b>${rp(c.size.price * c.qty)}</b></div>
+            <div class="flex-1 text-xs"><b class="font-serif">${c.name}</b><br><span class="text-brand/60">${c.size.label} • Sugar ${c.sugar}%${c.note ? ' • ' + c.note : ''}</span><br><b>${rp(c.price * c.qty)}</b></div>
             <div class="flex flex-col items-end justify-between text-xs"><button data-del="${i}" class="text-brand/50">🗑</button>
                 <span class="rounded-full border border-brand/15"><button data-dec="${i}" class="px-2">−</button>${c.qty}<button data-inc="${i}" class="px-2">+</button></span></div>
         </div>`).join('') : '<p class="py-6 text-center text-xs text-brand/60">Keranjang masih kosong. Pilih menu dulu ya!</p>';

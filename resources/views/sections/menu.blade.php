@@ -1,6 +1,5 @@
 @php
     $categories = collect($cfg['products'])->pluck('category')->filter()->unique()->values();
-    $fromPrice  = collect($cfg['sizes'])->min('price');
     $badgeIcon  = ['Best Seller' => '🔥', 'Limited Batch' => '⏳', 'New Release' => '✨'];
 @endphp
 
@@ -37,7 +36,7 @@
                         <h3 class="font-serif text-sm font-bold">{{ $p['name'] }}</h3>
                         <p class="mt-1 line-clamp-2 flex-1 text-[11px] leading-relaxed text-brand-dark/70">{{ $p['desc'] ?? '' }}</p>
                         <div class="mt-3 flex items-center justify-between">
-                            <div class="leading-tight"><small class="block text-[10px] text-brand/60">Mulai</small><b class="text-sm">Rp {{ number_format($fromPrice ?: $p['price'], 0, ',', '.') }}</b></div>
+                            <div class="leading-tight"><small class="block text-[10px] text-brand/60">Mulai</small><b class="text-sm">Rp {{ number_format($p['prices']['250ml'], 0, ',', '.') }}</b></div>
                             <button data-open-product="{{ $p['id'] }}" @disabled(! $avail) class="btn btn-primary !px-3 !py-1.5 text-xs disabled:cursor-not-allowed disabled:opacity-40">{{ $avail ? '+ Add' : 'Habis' }}</button>
                         </div>
                     </div>
