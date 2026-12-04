@@ -12,7 +12,7 @@
         <div class="space-y-4 p-4">
             <p id="pm-desc" class="rounded-xl bg-sand p-3 text-xs"></p>
             <div><p class="mb-2 text-xs font-bold">1. Bottle Size <span class="float-right font-normal text-brand/60">Required</span></p><div id="pm-sizes" class="grid grid-cols-3 gap-2"></div></div>
-            <div><p class="mb-2 text-xs font-bold">2. Sugar Level <span class="float-right font-normal text-brand/60">Recommended: 75%</span></p><div id="pm-sugar" class="grid grid-cols-5 gap-1.5"></div></div>
+            <div><p class="mb-2 text-xs font-bold">2. Sugar Level</p><div id="pm-sugar" class="grid grid-cols-2 items-stretch gap-2"></div></div>
             <div><p class="mb-1 text-xs font-bold">Special Request (Optional)</p><input id="pm-note" class="w-full rounded-lg border border-brand/15 bg-white px-3 py-2 text-xs" placeholder="e.g., Extra roasted aroma, kurang manis..."></div>
             <div class="flex items-center gap-3">
                 <div class="flex items-center rounded-full border border-brand/15 bg-white"><button id="pm-minus" class="px-3 py-1.5">−</button><b id="pm-qty" class="w-5 text-center text-sm">1</b><button id="pm-plus" class="px-3 py-1.5">+</button></div>

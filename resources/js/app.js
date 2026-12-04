@@ -1,7 +1,7 @@
 import './bootstrap';
 
 const { products, sizes, wa } = window.CHAMUJIE;
-const SUGAR = [[0, 'No Sugar'], [25, 'Hint'], [50, 'Half'], [75, 'Less Sweet'], [100, 'Normal']];
+const SUGAR = [[50, 'Half'],  [100, 'Normal']];
 const rp = (n) => 'Rp ' + n.toLocaleString('id-ID');
 const priceFor = (product, size) => product.prices[size.id];
 const $ = (s, r = document) => r.querySelector(s);
@@ -10,18 +10,18 @@ const show = (el, on, flex = false) => { el.classList.toggle('hidden', !on); el.
 
 let cart = [];
 let method = 'Delivery';
-let sel = { product: null, size: sizes[0], sugar: 75, qty: 1 };
+let sel = { product: null, size: sizes[0], sugar: 100, qty: 1 };
 
 /* ---------- Product modal ---------- */
 const modal = $('#product-modal');
 function renderModal() {
     $('#pm-sizes').innerHTML = sizes.map((s) => `<button data-size="${s.id}" class="rounded-xl border p-2 text-center text-[11px] ${s.id === sel.size.id ? 'border-brand bg-sand' : 'border-brand/15 bg-white'}"><b class="block text-xs">${s.label}</b>${s.note}<br><b>${rp(priceFor(sel.product, s))}</b></button>`).join('');
-    $('#pm-sugar').innerHTML = SUGAR.map(([v, l]) => `<button data-sugar="${v}" class="rounded-xl border py-2 text-center text-[10px] ${v === sel.sugar ? 'border-brand bg-brand text-white' : 'border-brand/15 bg-white'}"><b class="block text-xs">${v}%</b>${l}</button>`).join('');
+    $('#pm-sugar').innerHTML = SUGAR.map(([v, l]) => `<button data-sugar="${v}" class="flex min-h-16 w-full flex-col items-center justify-center rounded-xl border px-2 py-2 text-center ${v === sel.sugar ? 'border-brand bg-brand text-white' : 'border-brand/15 bg-white'}"><b class="block text-sm">${l}</b><span class="text-xs">${v}% sugar</span></button>`).join('');
     $('#pm-qty').textContent = sel.qty;
     $('#pm-add').textContent = `Add to Cart — ${rp(priceFor(sel.product, sel.size) * sel.qty)}`;
 }
 function openProduct(id) {
-    sel = { product: products.find((p) => p.id === id), size: sizes[0], sugar: 75, qty: 1 };
+    sel = { product: products.find((p) => p.id === id), size: sizes[0], sugar: 100, qty: 1 };
     $('#pm-img').src = '/' + sel.product.image;
     $('#pm-name').textContent = sel.product.name;
     $('#pm-desc').textContent = sel.product.desc;

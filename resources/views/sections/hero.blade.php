@@ -23,8 +23,6 @@
                 <a href="#menu" class="btn btn-primary">Pesan Sekarang →</a>
                 <a href="#locations" class="btn btn-ghost">Cek Event Terdekat</a>
             </div>
-            <p class="mt-4 flex gap-3 text-[11px] underline"><a href="#how">How to Order</a><span>•</span><a href="#locations">Stores &amp; Bazaar</a></p>
-
             @if (!empty($cfg['usp']))
                 <div class="mt-8 grid grid-cols-1 gap-5 border-t border-brand/15 pt-5 sm:grid-cols-3">
                     @foreach ($cfg['usp'] as $usp)

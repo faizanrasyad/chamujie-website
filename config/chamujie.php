@@ -19,7 +19,7 @@ return [
     ],
     'products' => [
         ['id' => 'roasted', 'name' => 'Royal Roasted Milk Tea', 'prices' => ['250ml' => 15000, '500ml' => 30000, '1L' => 57000], 'badge' => 'Best Seller', 'image' => 'images/menu-royal-roasted-milk-tea.jpg',
-         'desc' => 'Racikan andalan dari daun teh hitam dan oolong yang dipanggang perlahan, diseduh dengan susu segar lembut serta sentuhan karamel gula aren.'],
+         'desc' => 'Racikan andalan dari daun teh asli yang dipanggang perlahan, diseduh dengan susu segar lembut serta sentuhan karamel gula aren.'],
         ['id' => 'green', 'name' => 'Royal Green Tea', 'prices' => ['250ml' => 16000, '500ml' => 32000, '1L' => 60000], 'badge' => 'Best Seller', 'image' => 'images/menu-royal-green-tea.jpg',
          'desc' => 'Teh hijau panggang yang segar dengan susu creamy dan aroma herbal yang lembut.'],
         ['id' => 'chathai', 'name' => 'Royal Cha Thai', 'prices' => ['250ml' => 16000, '500ml' => 32000, '1L' => 60000], 'badge' => null, 'image' => 'images/menu-royal-cha-thai.jpg',
