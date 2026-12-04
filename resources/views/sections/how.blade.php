@@ -6,7 +6,7 @@
 
         <ol class="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-4">
             @foreach ([
-                ['Check PO Schedule & Pick Menu', 'Cek status slot Pre-Order di bagian atas halaman, lalu pilih varian teh favoritmu.', '#po', 'Lihat status PO →'],
+                ['Pick Menu', 'Pilih varian teh favoritmu. Milk Tea? Green Tea? Cha Thai? Dijamin enakk!', null, null],
                 ['Customize Size & Sugar Level', 'Pilih ukuran botol (250ml / 500ml / 1L) dan tingkat kemanisan (0%–100%) sesuai seleramu.', '#menu', 'Pilih menu →'],
                 ['Review Cart & Fill Info', 'Buka keranjang sementara untuk cek ulang pesanan, lalu isi nama serta detail ambil atau kirim.', null, 'Buka keranjang →'],
                 ['Auto Send to WhatsApp', 'Satu klik akan menyusun detail pesanan secara rapi dan langsung meneruskannya ke WhatsApp Admin.', null, null],
