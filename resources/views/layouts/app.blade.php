@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-site-verification" content="bUlZoLmMPJUEvDj0fFjbliILGa08OnDBjVk5AvbtBfU" />
     <title>Chamujie – Signature Roasted Milk Tea Malang</title>
     <meta name="description" content="Roasted milk tea homemade dari Malang. Pesan mudah via WhatsApp, diproses maksimal 2 hari.">
     <meta property="og:title" content="Chamujie – Signature Roasted Milk Tea">
