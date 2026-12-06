@@ -6,6 +6,7 @@
     <meta name="google-site-verification" content="F1kSbEozh9tY7MJCl3lVrApPZiqq10rL7Ga12PKC1Hc" />
     <title>Chamujie Roasted Milk Tea</title>
     <meta name="description" content="Roasted milk tea homemade dari Malang. Pesan mudah via WhatsApp, diproses maksimal 2 hari.">
+    <link rel="canonical" href="https://chamujie.wasmer.app/">
     <meta property="og:site_name" content="Chamujie">
     <meta property="og:title" content="Chamujie Roasted Milk Tea">
     <meta property="og:url" content="https://chamujie.wasmer.app/">    
