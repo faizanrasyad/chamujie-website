@@ -6,14 +6,25 @@
     <meta name="google-site-verification" content="F1kSbEozh9tY7MJCl3lVrApPZiqq10rL7Ga12PKC1Hc" />
     <title>Chamujie Roasted Milk Tea</title>
     <meta name="description" content="Roasted milk tea homemade dari Malang. Pesan mudah via WhatsApp, diproses maksimal 2 hari.">
-    <meta property="og:title" content="Chamujie – Signature Roasted Milk Tea">
-    <meta property="og:description" content="Seduhan teh panggang autentik — pesan mudah, diproses maksimal 2 hari.">
+    <meta property="og:site_name" content="Chamujie">
+    <meta property="og:title" content="Chamujie Roasted Milk Tea">
+    <meta property="og:url" content="https://chamujie.wasmer.app/">    
+    <meta property="og:description" content="Brewed just for you ✨ Seduhan teh panggang autentik. Pesan mudah, diproses maksimal 2 hari.">
     <meta property="og:image" content="{{ asset('images/hero.jpg') }}">
     <meta name="theme-color" content="#5a3a1f">
-    <link rel="icon" type="image/png" sizes="256x256" href="{{ asset('favicon.png') }}?v={{ filemtime(public_path('favicon.png')) }}">
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v={{ filemtime(public_path('favicon.ico')) }}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('favicon.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Chamujie",
+        "alternateName": ["Chamujie Roasted Milk Tea", "Chamujie Malang"],
+        "url": "https://chamujie.wasmer.app/"
+    }
+    </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 @php
