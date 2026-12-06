@@ -18,8 +18,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script type="application/ld+json">
     {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
+        "@@context": "https://schema.org",
+        "@@type": "WebSite",
         "name": "Chamujie",
         "alternateName": ["Chamujie Roasted Milk Tea", "Chamujie Malang"],
         "url": "https://chamujie.wasmer.app/"
